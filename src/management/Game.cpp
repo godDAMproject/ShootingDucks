@@ -5,7 +5,7 @@
 #include <ctime>
 
 Game::Game()
-    : m_window(sf::VideoMode(800, 600), "Duck Hunt")
+    : m_window(sf::VideoMode({800u, 600u}), "Duck Hunt")
 {
     m_window.setFramerateLimit(60);
     std::srand(static_cast<unsigned>(std::time(nullptr)));
@@ -33,14 +33,13 @@ void Game::run() {
     sf::Clock clock;
     while (m_window.isOpen()) {
         float dt = clock.restart().asSeconds();
-        sf::Event event;
 
-        while (m_window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed) {
+        while (const auto event = m_window.pollEvent()) {
+            if (event->is<sf::Event::Closed>()) {
                 m_window.close();
                 return;
             }
-            m_states.handleInput(*this, event);
+            m_states.handleInput(*this, *event);
         }
 
         m_states.update(*this, dt);
