@@ -1,4 +1,5 @@
 #include "logic/Hunter.h"
+#include "graphics/AssetManager.h"
 
 Hunter::Hunter() {
     x = 400.f;  // центр экрана
@@ -11,7 +12,28 @@ void Hunter::update(float deltaTime) {
 }
 
 void Hunter::draw(sf::RenderWindow& window) const {
-    // Рисуем прицел как перекрестие
+    AssetManager& assets = AssetManager::instance();
+    if (assets.hasTexture("crosshair")) {
+        const sf::Texture& tex = assets.getTexture("crosshair");
+        sf::Vector2u texSize = tex.getSize();
+
+        if (texSize.x > 0 && texSize.y > 0) {
+            sf::Sprite sprite(tex);
+            sprite.setOrigin(sf::Vector2f{
+                static_cast<float>(texSize.x) / 2.f,
+                static_cast<float>(texSize.y) / 2.f
+            });
+            sprite.setScale(sf::Vector2f{
+                size / static_cast<float>(texSize.x),
+                size / static_cast<float>(texSize.y)
+            });
+            sprite.setPosition(sf::Vector2f{x, y});
+            window.draw(sprite);
+            return;
+        }
+    }
+
+    // Резервная отрисовка прицела как перекрестия
     sf::CircleShape outer(size / 2.f);
     outer.setFillColor(sf::Color::Transparent);
     outer.setOutlineColor(sf::Color::Red);
