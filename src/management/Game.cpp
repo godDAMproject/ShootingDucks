@@ -1,6 +1,7 @@
 #include "management/Game.h"
 #include "management/StateMenu.h"
 #include "graphics/AssetManager.h"
+#include <cstdlib>
 #include <ctime>
 
 Game::Game()
@@ -13,7 +14,7 @@ Game::Game()
 
     m_renderer = new Renderer(m_window);
     m_input    = new InputHandler(m_window);
-    m_hunter   = new Hunter(400.f, 550.f);
+    m_hunter   = new Hunter();
 
     m_states.changeState(new MenuState());
 }
