@@ -8,18 +8,24 @@ sf::Vector2f InputHandler::getMousePosition() const {
 }
 
 bool InputHandler::isLeftMouseClicked(const sf::Event& event) const {
-    return event.type == sf::Event::MouseButtonPressed &&
-           event.mouseButton.button == sf::Mouse::Left;
+    if (const auto* mousePressed = event.getIf<sf::Event::MouseButtonPressed>()) {
+        return mousePressed->button == sf::Mouse::Button::Left;
+    }
+    return false;
 }
 
 bool InputHandler::isRightMouseClicked(const sf::Event& event) const {
-    return event.type == sf::Event::MouseButtonPressed &&
-           event.mouseButton.button == sf::Mouse::Right;
+    if (const auto* mousePressed = event.getIf<sf::Event::MouseButtonPressed>()) {
+        return mousePressed->button == sf::Mouse::Button::Right;
+    }
+    return false;
 }
 
 bool InputHandler::isKeyPressed(const sf::Event& event, sf::Keyboard::Key key) const {
-    return event.type == sf::Event::KeyPressed &&
-           event.key.code == key;
+    if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
+        return keyPressed->code == key;
+    }
+    return false;
 }
 
 bool InputHandler::isMouseOver(const sf::FloatRect& bounds) const {
