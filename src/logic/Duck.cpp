@@ -27,7 +27,7 @@ void Duck::draw(sf::RenderWindow& window) const {
     shape.setFillColor(getColor());
     shape.setOutlineColor(sf::Color::Black);
     shape.setOutlineThickness(2.f);
-    shape.setPosition(x - size / 2.f, y - size / 2.f);
+    shape.setPosition(sf::Vector2f{x - size / 2.f, y - size / 2.f});
     window.draw(shape);
 }
 
@@ -39,7 +39,10 @@ bool Duck::collidesWith(float bulletX, float bulletY, float bulletRadius) const 
 }
 
 sf::FloatRect Duck::getBounds() const {
-    return sf::FloatRect(x - size / 2.f, y - size / 2.f, size, size);
+    return sf::FloatRect(
+        sf::Vector2f{x - size / 2.f, y - size / 2.f},
+        sf::Vector2f{size, size}
+    );
 }
 
 // Золотая утка
