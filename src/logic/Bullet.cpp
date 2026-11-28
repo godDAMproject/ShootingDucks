@@ -31,6 +31,6 @@ void Bullet::draw(sf::RenderWindow& window) const {
 
     sf::CircleShape shape(radius);
     shape.setFillColor(sf::Color::Black);
-    shape.setPosition(x - radius, y - radius);
+    shape.setPosition(sf::Vector2f{x - radius, y - radius});
     window.draw(shape);
 }
