@@ -14,21 +14,24 @@ void PlayState::onExit(Game& game) {
 }
 
 void PlayState::handleInput(Game& game, const sf::Event& event) {
-    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
-        game.getStateMachine().changeState(new MenuState());
-        return;
+    if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
+        if (keyPressed->code == sf::Keyboard::Key::Escape) {
+            game.getStateMachine().changeState(new MenuState());
+            return;
+        }
     }
 
-    if (event.type == sf::Event::MouseMoved) {
+    if (event.getIf<sf::Event::MouseMoved>()) {
         sf::Vector2f mousePos = game.getMousePosition();
         m_logic.handleMouseMoved(mousePos.x, mousePos.y);
     }
 
-    if (event.type == sf::Event::MouseButtonPressed &&
-        event.mouseButton.button == sf::Mouse::Left) {
-        sf::Vector2f mousePos = game.getMousePosition();
-        m_logic.handleMouseMoved(mousePos.x, mousePos.y);
-        m_logic.handleMouseClick(mousePos.x, mousePos.y);
+    if (const auto* mousePressed = event.getIf<sf::Event::MouseButtonPressed>()) {
+        if (mousePressed->button == sf::Mouse::Button::Left) {
+            sf::Vector2f mousePos = game.getMousePosition();
+            m_logic.handleMouseMoved(mousePos.x, mousePos.y);
+            m_logic.handleMouseClick(mousePos.x, mousePos.y);
+        }
     }
 }
 
