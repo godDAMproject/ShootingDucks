@@ -1,4 +1,5 @@
 #include "logic/Duck.h"
+#include "graphics/AssetManager.h"
 #include <cmath>
 #include <cstdlib>
 
@@ -22,7 +23,29 @@ void Duck::update(float deltaTime) {
 void Duck::draw(sf::RenderWindow& window) const {
     if (!alive) return;
 
-    // Рисуем утку как цветной круг
+    AssetManager& assets = AssetManager::instance();
+    if (assets.hasTexture("duck")) {
+        const sf::Texture& tex = assets.getTexture("duck");
+        sf::Vector2u texSize = tex.getSize();
+
+        if (texSize.x > 0 && texSize.y > 0) {
+            sf::Sprite sprite(tex);
+            sprite.setOrigin(sf::Vector2f{
+                static_cast<float>(texSize.x) / 2.f,
+                static_cast<float>(texSize.y) / 2.f
+            });
+            sprite.setScale(sf::Vector2f{
+                size / static_cast<float>(texSize.x),
+                size / static_cast<float>(texSize.y)
+            });
+            sprite.setPosition(sf::Vector2f{x, y});
+            sprite.setColor(getColor());
+            window.draw(sprite);
+            return;
+        }
+    }
+
+    // Резервная отрисовка, если текстура не найдена
     sf::CircleShape shape(size / 2.f);
     shape.setFillColor(getColor());
     shape.setOutlineColor(sf::Color::Black);
