@@ -15,7 +15,7 @@ void AssetManager::preloadAll() {
 
 bool AssetManager::loadTexture(const std::string& name, const std::string& filename) {
     sf::Texture tex;
-    if (tex.openFromFile(filename)) {
+    if (tex.loadFromFile(filename)) {
         m_textures[name] = tex;
         return true;
     }
