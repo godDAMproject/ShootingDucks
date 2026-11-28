@@ -6,6 +6,7 @@ Hunter::Hunter() {
 }
 
 void Hunter::update(float deltaTime) {
+    (void)deltaTime;
     // Плавное следование за мышью (интерполяция)
 }
 
@@ -15,13 +16,13 @@ void Hunter::draw(sf::RenderWindow& window) const {
     outer.setFillColor(sf::Color::Transparent);
     outer.setOutlineColor(sf::Color::Red);
     outer.setOutlineThickness(2.f);
-    outer.setPosition(x - size / 2.f, y - size / 2.f);
+    outer.setPosition(sf::Vector2f{x - size / 2.f, y - size / 2.f});
     window.draw(outer);
 
     // Центральная точка
     sf::CircleShape center(3.f);
     center.setFillColor(sf::Color::Red);
-    center.setPosition(x - 3.f, y - 3.f);
+    center.setPosition(sf::Vector2f{x - 3.f, y - 3.f});
     window.draw(center);
 }
 
