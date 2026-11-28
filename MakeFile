@@ -10,6 +10,7 @@ SRCS := \
 	src/management/Game.cpp \
 	src/management/MachineOfStates.cpp \
 	src/management/StateMenu.cpp \
+	src/management/PlayState.cpp \
 	src/logic/GameLogic.cpp \
 	src/logic/Hunter.cpp \
 	src/logic/Duck.cpp \
