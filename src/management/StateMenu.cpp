@@ -5,13 +5,13 @@
 void MenuState::onEnter(Game&) {}
 
 void MenuState::handleInput(Game& game, const sf::Event& event) {
-    if (event.type == sf::Event::KeyPressed &&
-        event.key.code == sf::Keyboard::Enter) {
-        game.getStateMachine().changeState(new PlayState());
-    }
-    if (event.type == sf::Event::KeyPressed &&
-        event.key.code == sf::Keyboard::Escape) {
-        game.getWindow().close();
+    if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
+        if (keyPressed->code == sf::Keyboard::Key::Enter) {
+            game.getStateMachine().changeState(new PlayState());
+        }
+        if (keyPressed->code == sf::Keyboard::Key::Escape) {
+            game.getWindow().close();
+        }
     }
 }
 
