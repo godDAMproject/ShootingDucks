@@ -1,5 +1,5 @@
 #pragma once
-#include "IGameState.h"
+#include "management/MachineOfStates.h"
 
 class MenuState : public IGameState {
 public:
