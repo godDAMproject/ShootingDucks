@@ -1,6 +1,6 @@
 CXX      := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -Iinclude
-LDFLAGS  := -lsfml-graphics -lsfml-window -lsfml-system
+CXXFLAGS := -g -std=c++17 -Wall -Wextra -Iinclude
+LDFLAGS  := -lsfml-graphics -lsfml-window -lsfml-audio -lsfml-system
 
 BUILD_DIR := build
 TARGET    := $(BUILD_DIR)/duck_hunt

@@ -3,6 +3,7 @@
 #include "logic/Duck.h"
 #include "logic/Bullet.h"
 #include "logic/Hunter.h"
+#include <SFML/Audio.hpp>
 #include <vector>
 #include <memory>
 
@@ -29,6 +30,7 @@ private:
     Hunter hunter;
     std::vector<std::unique_ptr<Duck>> ducks;
     std::vector<std::unique_ptr<Bullet>> bullets;
+    std::vector<sf::Sound> activeSounds;
 
     int score = 0;
     int lives = 3;
@@ -36,6 +38,7 @@ private:
     float spawnTimer = 0.f;
     float spawnInterval = 1.5f;
 
+    void playSound(const std::string& name);
     void spawnDuck();
     void checkCollisions();
     void cleanup();

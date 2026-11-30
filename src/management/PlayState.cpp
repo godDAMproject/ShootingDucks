@@ -1,15 +1,24 @@
 #include "management/PlayState.h"
 #include "management/Game.h"
 #include "management/StateMenu.h"
+#include <iostream>
 #include <string>
 
 void PlayState::onEnter(Game& game) {
     m_logic = GameLogic();
     m_gameOverTimer = 0.f;
     game.getWindow().setMouseCursorVisible(false);
+
+    if (m_music.openFromFile("assets/sounds/music.wav")) {
+        m_music.setLooping(true);
+        m_music.play();
+    } else {
+        std::cerr << "[PlayState Warning] Failed to load music: assets/sounds/music.ogg" << std::endl;
+    }
 }
 
 void PlayState::onExit(Game& game) {
+    m_music.stop();
     game.getWindow().setMouseCursorVisible(true);
 }
 

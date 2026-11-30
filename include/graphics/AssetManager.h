@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <map>
 #include <string>
 #include <stdexcept>
@@ -20,6 +21,10 @@ public:
     bool loadFont(const std::string& name, const std::string& filename);
     const sf::Font& getFont(const std::string& name) const;
 
+    bool loadSound(const std::string& name, const std::string& filename);
+    const sf::SoundBuffer& getSound(const std::string& name) const;
+    bool hasSound(const std::string& name) const;
+
 private:
     AssetManager() = default;
 
@@ -34,4 +39,5 @@ private:
 
     std::map<std::string, sf::Texture> m_textures;
     std::map<std::string, sf::Font> m_fonts;
+    std::map<std::string, sf::SoundBuffer> m_sounds;
 };

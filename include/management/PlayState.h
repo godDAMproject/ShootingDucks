@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "management/GameState.h"
 #include "logic/GameLogic.h"
 
@@ -13,5 +14,6 @@ public:
 
 private:
     GameLogic m_logic;
+    sf::Music m_music;
     float m_gameOverTimer = 0.f;
 };

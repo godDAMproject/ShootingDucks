@@ -11,6 +11,10 @@ void AssetManager::preloadAll() {
     loadTexture("background", "assets/textures/background.png");
     loadTexture("duck", "assets/textures/duck.png");
     loadTexture("crosshair", "assets/textures/crosshair.png");
+
+    loadSound("shot", "assets/sounds/shot.wav");
+    loadSound("hit", "assets/sounds/hit.wav");
+    loadSound("explosion", "assets/sounds/explosion.wav");
 }
 
 bool AssetManager::loadTexture(const std::string& name, const std::string& filename) {
@@ -43,4 +47,22 @@ bool AssetManager::loadFont(const std::string& name, const std::string& filename
 
 const sf::Font& AssetManager::getFont(const std::string& name) const {
     return getResource(m_fonts, name);
+}
+
+bool AssetManager::loadSound(const std::string& name, const std::string& filename) {
+    sf::SoundBuffer buffer;
+    if (buffer.loadFromFile(filename)) {
+        m_sounds[name] = buffer;
+        return true;
+    }
+    std::cerr << "[AssetManager Warning] Failed to load sound: " << filename << std::endl;
+    return false;
+}
+
+const sf::SoundBuffer& AssetManager::getSound(const std::string& name) const {
+    return getResource(m_sounds, name);
+}
+
+bool AssetManager::hasSound(const std::string& name) const {
+    return m_sounds.find(name) != m_sounds.end();
 }
